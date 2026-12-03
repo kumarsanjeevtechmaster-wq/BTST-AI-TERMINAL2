@@ -1,0 +1,14 @@
+{
+  "name": "btst-ai-terminal-pro",
+  "version": "2.0.0",
+  "description": "Reconstructed BTST·VIRALYTICS AI Terminal PRO combining Viralytics Overlay workflows, DhanHQ v2 live market feeds, All-India NSE/BSE/SME/MCX/US universe, 25+ technical indicators, historical DB schema, and grounded Gemini AI analyst.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

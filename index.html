@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTST AI Terminal PRO — Viralytics + Dhan Research & Execution</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">BTST·VIRALYTICS</span>
+      <span>BTST AI TERMINAL PRO</span>
+      <span class="muted" id="embedModeTag"></span>
+    </div>
+
+    <div class="status-strip">
+      <span id="feedStatusPill" class="pill pill-demo">● Checking feed...</span>
+      <span id="healthScorePill" class="pill pill-info">Health: —</span>
+      <span id="marketClockPill" class="pill">IST —</span>
+      <button id="killSwitchBtn" class="btn btn-sm btn-red" title="Emergency Kill Switch">⏻ Kill Switch: OFF</button>
+      <button id="openCredsBtn" class="btn btn-sm btn-gold">🔑 Dhan / Gemini Keys</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" data-tab="overview">📊 Market Overview</button>
+    <button class="nav-tab" data-tab="screener">🇮🇳 All-India & Global Screener</button>
+    <button class="nav-tab" data-tab="chart">📈 Chart &amp; Viralytics Overlay</button>
+    <button class="nav-tab" data-tab="strategies">⚡ Viralytics Strategies (12)</button>
+    <button class="nav-tab" data-tab="options">🎯 Options Chain & 3:15</button>
+    <button class="nav-tab" data-tab="commodities">🪙 Commodities & MCX Pro</button>
+    <button class="nav-tab" data-tab="ai">🧠 AI Stock Analyst</button>
+    <button class="nav-tab" data-tab="backtest">🧪 Backtest Lab</button>
+    <button class="nav-tab" data-tab="orders">💼 Paper, Live & Signal Log</button>
+    <button class="nav-tab" data-tab="system">🗄️ Historical DB, Calc & Risk</button>
+  </nav>
+
+  <main class="main">
+    <!-- TAB 1: MARKET OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="card-header">
+        <div class="card-title">Indian Benchmark Indices (Live % Change vs Prev Close)</div>
+        <button class="btn btn-sm btn-gold" id="refreshOverviewBtn">⟳ Refresh Market</button>
+      </div>
+      <div class="grid-4" id="indexCards"></div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🌍 Global & US Equities (USD · Clearly Labeled Proxies)</div>
+            <span class="muted">Dhan US Master / ETF Reference</span>
+          </div>
+          <div class="table-wrap"><table id="globalTable"><thead><tr><th>Symbol</th><th>Name</th><th>Price (USD)</th><th>Change</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 Market Breadth & Top Movers (Equity Sample)</div>
+            <span id="breadthSummary" class="pill pill-info">—</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <div class="muted" style="margin-bottom:6px;">Top Gainers</div>
+              <div class="table-wrap"><table id="gainersTable"><thead><tr><th>Symbol</th><th>LTP</th><th>%</th></tr></thead><tbody></tbody></table></div>
+            </div>
+            <div>
+              <div class="muted" style="margin-bottom:6px;">Top Losers</div>
+              <div class="table-wrap"><table id="losersTable"><thead><tr><th>Symbol</th><th>LTP</th><th>%</th></tr></thead><tbody></tbody></table></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALL-INDIA & GLOBAL SCREENER -->
+    <section id="tab-screener" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <span class="card-title">All-India NSE/BSE/SME/ETF + MCX + US Screener</span>
+            <span id="screenerCountBadge" class="pill pill-info" style="margin-left:8px;">0 matches</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-blue" id="syncScripMasterBtn">📥 Sync Dhan Scrip Master (10,137+ Equities)</button>
+            <button class="btn btn-sm" id="exportScreenerCsvBtn">⬇ CSV Export</button>
+          </div>
+        </div>
+
+        <div class="filters-bar">
+          <div class="field"><label>Search Symbol / Name</label><input id="scrSearch" placeholder="RELIANCE, SME, GOLD..." style="width:170px;" /></div>
+          <div class="field"><label>Exchange</label><select id="scrExch"><option value="ALL">All Exchanges</option><option value="NSE">NSE</option><option value="BSE">BSE</option><option value="MCX">MCX</option><option value="US">US (USD)</option></select></div>
+          <div class="field"><label>Category</label><select id="scrCat"><option value="ALL">All (Excl. Index)</option><option value="EQUITY">Equity</option><option value="SME">SME</option><option value="ETF">ETF</option><option value="REIT">REIT</option><option value="FUTURES">MCX Futures</option><option value="US_STOCK">US Stocks</option></select></div>
+          <div class="field"><label>Market Cap</label><select id="scrCap"><option value="ALL">All Caps</option><option value="LARGE">Large Cap</option><option value="MID">Mid Cap</option><option value="SMALL">Small Cap</option><option value="MICRO">Micro / SME</option></select></div>
+          <div class="field"><label>Sector</label><select id="scrSector"><option value="ALL">All Sectors</option></select></div>
+          <div class="field"><label>Trend</label><select id="scrTrend"><option value="ALL">Any Trend</option><option value="BULLISH">Bullish</option><option value="BEARISH">Bearish</option><option value="SIDEWAYS">Sideways</option></select></div>
+          <div class="field"><label>RSI (14)</label><select id="scrRsi"><option value="ALL">Any RSI</option><option value="OVERSOLD">Oversold (&lt;30)</option><option value="BULLISH">Bullish (50–70)</option><option value="OVERBOUGHT">Overbought (&gt;70)</option></select></div>
+          <div class="field"><label>Min ₹</label><input id="scrMinP" type="number" placeholder="0" style="width:75px;" /></div>
+          <div class="field"><label>Max ₹</label><input id="scrMaxP" type="number" placeholder="Any" style="width:75px;" /></div>
+          <div class="field"><label>F&amp;O Only</label><select id="scrFno"><option value="0">All</option><option value="1">F&amp;O Eligible</option></select></div>
+          <button class="btn btn-gold" id="runScreenerBtn">🔍 Scan Market</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="screenerTable">
+            <thead>
+              <tr>
+                <th>Symbol</th><th>Exchange</th><th>Category</th><th>Sector</th><th>LTP</th><th>Chg %</th>
+                <th>RSI(14)</th><th>Supertrend</th><th>RVOL</th><th>Score</th><th>Trend</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHART & VIRALYTICS OVERLAY -->
+    <section id="tab-chart" class="tab-panel">
+      <div class="viralytics-overlay-bar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong class="gold">VIRALYTICS OVERLAY</strong>
+          <input id="chartSymbolInput" value="NIFTY" style="width:120px; font-weight:700;" />
+          <select id="chartTfSelect">
+            <option value="1m">1m</option><option value="5m">5m</option><option value="15m" selected>15m</option>
+            <option value="25m">25m</option><option value="60m">60m</option><option value="1D">1D</option>
+          </select>
+          <button class="btn btn-sm btn-gold" id="loadChartBtn">Load Chart</button>
+          <span class="muted">Indicators:</span>
+          <label><input type="checkbox" class="ind-toggle" value="ema20" checked /> EMA20</label>
+          <label><input type="checkbox" class="ind-toggle" value="ema50" checked /> EMA50</label>
+          <label><input type="checkbox" class="ind-toggle" value="vwap" checked /> VWAP</label>
+          <label><input type="checkbox" class="ind-toggle" value="bb" /> BB(20,2)</label>
+          <label><input type="checkbox" class="ind-toggle" value="supertrend" checked /> Supertrend</label>
+          <select id="subIndSelect">
+            <option value="rsi">Sub-Panel: RSI(14)</option>
+            <option value="macd">Sub-Panel: MACD(12,26,9)</option>
+            <option value="atr">Sub-Panel: ATR(14)</option>
+          </select>
+        </div>
+        <div id="chartFeedTag" class="pill pill-demo">—</div>
+      </div>
+
+      <div class="chart-layout">
+        <div>
+          <div class="chart-canvas-wrap">
+            <div id="viralyticsSetupPill" class="viralytics-floating-pill" style="display:none;">
+              <div>
+                <div style="font-weight:700;" id="viralyticsPillTitle">Suggested Setup</div>
+                <div class="muted" id="viralyticsPillSub">Entry / SL / TP</div>
+              </div>
+              <button class="btn btn-sm btn-gold" id="viralyticsOneTapBtn">⚡ One-Tap Ticket</button>
+            </div>
+            <canvas id="mainChartCanvas" width="960" height="420"></canvas>
+            <canvas id="subChartCanvas" width="960" height="130"></canvas>
+          </div>
+
+          <div class="card" style="margin-top:10px;">
+            <div class="card-header">
+              <div class="card-title">Applied Viralytics &amp; BTST Strategies on Chart (Multi-Strategy Overlay)</div>
+              <span class="muted">Click chips to toggle strategy signals + TP/SL chart lines</span>
+            </div>
+            <div id="chartStrategyChips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <!-- Viralytics Pre-Filled Manual Confirmation Order Ticket -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">⚡ Viralytics One-Tap Order Ticket</div>
+              <span class="pill pill-info">Manual Confirm Only</span>
+            </div>
+            <div class="grid-2" style="gap:8px; grid-template-columns:1fr 1fr;">
+              <div class="field"><label>Symbol</label><input id="ordSym" value="NIFTY" /></div>
+              <div class="field"><label>Side</label><select id="ordSide"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></div>
+              <div class="field"><label>Qty / Lot</label><input id="ordQty" type="number" value="75" /></div>
+              <div class="field"><label>Entry Price</label><input id="ordEntry" type="number" step="0.05" /></div>
+              <div class="field"><label>Stop-Loss (SL)</label><input id="ordSl" type="number" step="0.05" /></div>
+              <div class="field"><label>Target Price (TP)</label><input id="ordTp" type="number" step="0.05" /></div>
+            </div>
+            <div id="ordRrText" class="muted" style="margin:8px 0;">R:R —</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-green" style="flex:1; justify-content:center;" id="submitPaperOrderBtn">✓ Confirm Paper Trade</button>
+              <button class="btn btn-blue btn-sm" id="sendToAiBtn">🧠 AI Explain</button>
+            </div>
+          </div>
+
+          <!-- Live Computed 25+ Indicator Snapshot -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📐 Indicator Snapshot (25+)</div>
+              <span id="snapScorePill" class="pill">—</span>
+            </div>
+            <div id="snapshotGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:12px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VIRALYTICS STRATEGY MARKETPLACE -->
+    <section id="tab-strategies" class="tab-panel">
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Viralytics Strategy Marketplace (8 Curated) + 4 BTST Overnight Engines</div>
+            <div class="muted">Apply multiple strategies to charts or scan the entire market universe with real ATR/price-action SL &amp; TP.</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <select id="scanTfSelect"><option value="1D">1D</option><option value="15m">15m</option><option value="5m">5m</option></select>
+            <button class="btn btn-gold" id="runUniverseScanBtn">⚡ Scan Universe Now</button>
+          </div>
+        </div>
+        <div class="grid-3" id="strategyCardsGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Live Strategy Scanner Results</div>
+          <span id="scanResultCount" class="pill pill-info">0 signals</span>
+        </div>
+        <div class="table-wrap">
+          <table id="scannerResultsTable">
+            <thead><tr><th>Symbol</th><th>Strategy</th><th>Dir</th><th>Entry</th><th>SL</th><th>Target</th><th>R:R</th><th>Conf</th><th>Reason</th><th>Action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: OPTIONS CHAIN & 3:15 BTST -->
+    <section id="tab-options" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span class="card-title">Options Chain &amp; 3:15 BTST Dynamic Setup</span>
+            <select id="ocSymbolSelect">
+              <option value="NIFTY">NIFTY 50</option>
+              <option value="BANKNIFTY">BANK NIFTY</option>
+              <option value="FINNIFTY">FIN NIFTY</option>
+              <option value="SENSEX">SENSEX</option>
+            </select>
+            <button class="btn btn-sm btn-gold" id="loadOcBtn">⟳ Load Option Chain</button>
+          </div>
+          <div id="ocSummaryPills" class="status-strip"></div>
+        </div>
+
+        <div id="ocDynamicSetups" class="grid-2" style="margin-bottom:12px;"></div>
+
+        <div class="table-wrap">
+          <table id="ocTable">
+            <thead>
+              <tr><th>CE OI</th><th>CE Chg</th><th>CE IV</th><th>CE LTP</th><th>Strike</th><th>PE LTP</th><th>PE IV</th><th>PE Chg</th><th>PE OI</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: COMMODITIES & MCX PRO -->
+    <section id="tab-commodities" class="tab-panel">
+      <div class="grid-4" id="mcxSummaryCards" style="margin-bottom:14px;"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Active MCX Futures (Real Lot Multipliers &amp; Batched Quotes)</div>
+            <select id="mcxSelect"><option value="GOLD">GOLD</option><option value="SILVER">SILVER</option><option value="CRUDEOIL">CRUDEOIL</option><option value="NATURALGAS">NATURALGAS</option><option value="COPPER">COPPER</option><option value="ZINC">ZINC</option><option value="ALUMINIUM">ALUMINIUM</option></select>
+          </div>
+          <div class="table-wrap"><table id="mcxContractsTable"><thead><tr><th>Symbol</th><th>Lot Size</th><th>LTP</th><th>Chg %</th><th>Volume</th><th>OI</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Auto-Synced MTF Matrix + 70% Market Profile + Import Parity</div>
+            <button class="btn btn-sm btn-gold" id="refreshMcxBtn">⟳ Refresh MCX</button>
+          </div>
+          <div id="mcxMetricsBox" style="margin-bottom:10px;"></div>
+          <div class="table-wrap"><table id="mcxMtfTable"><thead><tr><th>TF</th><th>Last</th><th>RSI(14)</th><th>Supertrend</th><th>EMA20</th><th>VWAP</th><th>Trend</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: GROUNDED AI STOCK ANALYST -->
+    <section id="tab-ai" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧠 Grounded AI Stock Analyst (Uses Stored OHLCV + 25+ Indicators Only)</div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input id="aiSymbolInput" value="RELIANCE" style="width:120px; font-weight:700;" />
+            <select id="aiTfSelect"><option value="1D">1D</option><option value="15m">15m</option><option value="60m">60m</option></select>
+            <label><input type="checkbox" id="aiGroundingChk" /> Google Search Grounding</label>
+            <button class="btn btn-gold" id="runAiAnalyzeBtn">🧠 Analyze Stock</button>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <input id="aiQuestionInput" placeholder="Optional question (e.g., Kya yeh BTST ke liye valid breakout hai aur invalidation kahan hai?)" style="width:100%;" />
+        </div>
+        <div id="aiReportOutput" class="card" style="background:var(--bg-elev);">Click "Analyze Stock" to generate a grounded technical + scenario report.</div>
+      </div>
+    </section>
+
+    <!-- TAB 8: BACKTEST LAB -->
+    <section id="tab-backtest" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Historical Strategy Backtest Lab (FY2026-27 STT / MCX CTT Model)</div>
+        </div>
+        <div class="filters-bar">
+          <div class="field"><label>Symbol</label><input id="btSym" value="GOLD" style="width:110px;" /></div>
+          <div class="field"><label>Strategy</label><select id="btStrat"></select></div>
+          <div class="field"><label>Timeframe</label><select id="btTf"><option value="15m">15m</option><option value="5m">5m</option><option value="60m">60m</option><option value="1D">1D</option></select></div>
+          <div class="field"><label>Capital (₹)</label><input id="btCap" type="number" value="500000" style="width:110px;" /></div>
+          <div class="field"><label>Risk / Trade %</label><input id="btRisk" type="number" value="1.0" step="0.5" style="width:90px;" /></div>
+          <button class="btn btn-gold" id="runBacktestBtn">▶ Run Backtest</button>
+        </div>
+        <div class="grid-4" id="btSummaryCards" style="margin-bottom:12px;"></div>
+        <div class="table-wrap">
+          <table id="btTradesTable"><thead><tr><th>Dir</th><th>Entry Time</th><th>Entry</th><th>SL</th><th>Target</th><th>Exit</th><th>Reason</th><th>Costs ₹</th><th>Net P&amp;L ₹</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 9: PAPER, LIVE & SIGNAL LOG -->
+    <section id="tab-orders" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <span class="card-title">Viralytics Positions &amp; Paper Wallet</span>
+              <span id="paperCapPill" class="pill pill-live" style="margin-left:8px;">₹10,00,000</span>
+            </div>
+            <button class="btn btn-sm btn-red" id="resetPaperBtn">↺ Reset Clean Paper Account</button>
+          </div>
+          <div class="table-wrap" style="margin-bottom:12px;">
+            <table id="paperPositionsTable">
+              <thead><tr><th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>SL / TP</th><th>LTP</th><th>P&amp;L ₹</th><th>Status / Action</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="card-title" style="margin-bottom:6px;">Signal Log / Audit Trail</div>
+          <div class="table-wrap"><table id="signalLogTable"><thead><tr><th>Time</th><th>Symbol</th><th>Strategy</th><th>Action</th><th>Entry</th><th>Realized P&amp;L</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Live Dhan Account (Fixed GET /v2/fundlimit &amp; /v2/holdings)</div>
+            <button class="btn btn-sm btn-gold" id="refreshBrokerAccountBtn">⟳ Sync Live Account</button>
+          </div>
+          <div id="liveBrokerAccountBox" class="muted">Click "Sync Live Account" (connect Dhan keys first for real balances).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 10: HISTORICAL DB, CALC & RISK -->
+    <section id="tab-system" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">🧮 Fixed SL-Based Position Size Calculator</div><span class="pill pill-pass">Bug Fixed</span></div>
+          <div class="grid-2" style="gap:8px;">
+            <div class="field"><label>Capital (₹)</label><input id="calcCap" type="number" value="100000" /></div>
+            <div class="field"><label>Risk %</label><input id="calcRisk" type="number" value="5" step="0.5" /></div>
+            <div class="field"><label>Entry Price (₹)</label><input id="calcEntry" type="number" value="150" /></div>
+            <div class="field"><label>Stop-Loss (₹)</label><input id="calcSl" type="number" value="120" /></div>
+            <div class="field"><label>Lot Size</label><input id="calcLot" type="number" value="75" /></div>
+          </div>
+          <div id="calcOutput" style="margin-top:10px; padding:10px; background:var(--bg-elev); border-radius:8px;">—</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">🗄️ Historical DB Sync &amp; Server Risk Guardrails</div></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <input id="backfillSym" value="NIFTY" style="width:100px;" />
+            <select id="backfillTf"><option value="1D">1D (365d)</option><option value="15m">15m (60d chunked)</option><option value="5m">5m (60d chunked)</option></select>
+            <button class="btn btn-sm btn-blue" id="runBackfillBtn">📦 Run Backfill Job</button>
+          </div>
+          <div class="table-wrap" style="max-height:200px;"><table id="syncJobsTable"><thead><tr><th>Job</th><th>Symbol</th><th>TF</th><th>Candles</th><th>Source</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="disclaimer-bar">
+    <span>⚠️ Disclaimer: BTST AI Terminal PRO is a technical research &amp; simulation tool, not a SEBI-registered advisor. Live orders require explicit user confirmation.</span>
+    <span id="footerModeStatus">Mode: Checking...</span>
+  </footer>
+
+  <!-- Credentials Modal -->
+  <div id="credsModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">🔑 Connect DhanHQ v2 &amp; Google Gemini (Session Only)</div>
+        <button class="btn btn-sm" id="closeCredsBtn">✕</button>
+      </div>
+      <p class="muted">Production tip: Prefer setting <code>DHAN_CLIENT_ID</code>, <code>DHAN_ACCESS_TOKEN</code>, and <code>GEMINI_API_KEY</code> in server <code>.env</code> so secrets never touch browser storage. When embedded inside BTST Dashboard, keys entered here stay in session headers only.</p>
+      <div class="field" style="margin-bottom:8px;"><label>Dhan Client ID</label><input id="inpDhanClient" placeholder="1100..." /></div>
+      <div class="field" style="margin-bottom:8px;"><label>Dhan Access Token (JWT)</label><input id="inpDhanToken" type="password" placeholder="eyJ0eX..." /></div>
+      <div class="field" style="margin-bottom:12px;"><label>Google Gemini API Key (Free AI Studio key)</label><input id="inpGeminiKey" type="password" placeholder="AIza..." /></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button class="btn btn-red btn-sm" id="clearCredsBtn">Clear Session Keys</button>
+        <button class="btn btn-gold" id="saveCredsBtn">Save &amp; Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

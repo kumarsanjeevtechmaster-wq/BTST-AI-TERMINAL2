@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTST Ultimate PRO Dashboard — Final Master Audit Report</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #f1f5f9;
+      --pass-bg: #dcfce7;
+      --pass-fg: #166534;
+      --fail-bg: #fee2e2;
+      --fail-fg: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-fg: #92400e;
+      --info-bg: #e0f2fe;
+      --info-fg: #075985;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 18px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 34px 40px;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 23px;
+      color: #0b132b;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 10px;
+    }
+    h2 {
+      margin-top: 26px;
+      font-size: 17.5px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+      page-break-after: avoid;
+    }
+    h3 {
+      margin-top: 16px;
+      margin-bottom: 6px;
+      font-size: 14.5px;
+      color: #1e293b;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 5px 10px;
+      border-radius: 0 6px 6px 0;
+      page-break-after: avoid;
+    }
+    h4 {
+      margin-top: 12px;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+    p { margin: 7px 0 10px; }
+    ul, ol { margin: 5px 0 10px; padding-left: 22px; }
+    li { margin: 3px 0; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 20px 0; }
+    code {
+      background: var(--code-bg);
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      word-break: break-word;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      margin: 10px 0 14px;
+      break-inside: avoid;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .table-wrap { overflow-x: auto; margin: 10px 0 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; font-weight: 600; }
+    tr:nth-child(even) td { background: #fafcff; }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      vertical-align: middle;
+    }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-fg); }
+    .badge-fail { background: var(--fail-bg); color: var(--fail-fg); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .badge-info { background: var(--info-bg); color: var(--info-fg); }
+
+    @page { size: A4; margin: 13mm 11mm; }
+    @media print {
+      body { background: #ffffff; padding: 0; font-size: 11px; }
+      .container { max-width: 100%; border: none; box-shadow: none; padding: 0; }
+      h3, table, tr, pre { break-inside: avoid; }
+      table { font-size: 10.5px; }
+      th, td { padding: 5px 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1 id="btst-ultimate-pro-dashboard-final-master-audit-report-issues-exact-samadhan">BTST Ultimate PRO Dashboard — Final Master Audit Report (Issues + Exact Samadhan)</h1>
+<p><strong>Target URL:</strong> <code>https://viralytics.co.in/btst/app.html</code> (<code>BTST — Smart Trading Dashboard</code>)<br /><strong>Audit Date:</strong> 02 Dec 2026 (16:34–18:10 IST)<br /><strong>Audit Methodology:</strong> Merged 3-Phase Live Audit — <strong>Phase 1</strong> (Uncredentialed 27-tab baseline) + <strong>Phase 2</strong> (Live Dhan Client ID/Token, Marketstack, and Gemini session testing in strictly read-only mode) + <strong>Phase 3</strong> (Focused deep-dive across all <strong>8 sub-pages of <code>BTST AI Terminal</code></strong>, <strong><code>Commodities</code></strong>, and all <strong>5 sub-tabs of <code>MCX Pro</code></strong>; all credentials redacted).</p>
+<hr />
+<h2 id="1-executive-summary">1. Executive Summary</h2>
+<ul>
+<li><strong>Live Connections Tested:</strong></li>
+<ul>
+<li><strong>Dhan Broker Auth:</strong> Connected on <code>https://viralytics.co.in/btst</code> (<code>Bridge v1.2+</code>, <code>0.1s</code>, <code>DHAN AUTH OK</code>, <code>NIFTY ₹25,670</code>, <code>BANKNIFTY ₹63,786</code>, <code>SENSEX ₹83,631</code>, 7/7 MCX Futures).</li>
+<li><strong>Built-in Free NSE &amp; News Bridge (<code>/btst/api/...</code>):</strong> Live without any API keys (<code>NSE Indices</code>, <code>FII/DII</code>, <code>Top Movers</code>, <code>Intraday Chart History</code>, <code>Google News</code>).</li>
+<li><strong>Marketstack Global Feed:</strong> Connected (<code>✓ DIA/QQQ/SPY</code>), though labeled misleadingly as index names instead of ETFs.</li>
+<li><strong>Google Gemini Override (<code>#aiqa</code>):</strong> Switched to <code>🟢 ACTIVE: Gemini (FREE)</code>, confirming routing works, but returned <code>HTTP 400: API key not valid</code> for the pasted key.</li>
+<li><strong>Yummy AI (<code>#oyBtn</code>):</strong> Live via <code>POST /sanket/owner-yummy</code> (<code>HTTP 200</code>), <strong>lekin frontend ke broken post-close alerts ko sach maan kar dangerous trade calls pitch kar raha hai.</strong></li>
+</ul>
+<li><strong>Sabse Badi Root Causes (Why Things Feel Broken):</strong></li>
+<ol>
+<li><strong><code>BTST AI Terminal</code> (<code>/btst/ai/</code>) aadha live aur aadha hardcoded demo hai:</strong> Browser token se quotes/candles toh aa jate hain, lekin <code>/api/funds</code> (<code>400</code>), <code>/api/holdings</code> (<code>500</code>), simulated Options Chain (<code>29 Nov 2026</code> expired!), <code>109 SAMPLE</code> pre-seeded trades, aur pre-split stock prices (<code>TATAMOTORS ₹891.98</code> vs <code>₹262.85</code>, <code>RELIANCE ₹2,801</code> vs <code>₹1,349.1</code>) ke karan user ko disconnected aur galat data milta hai.</li>
+<li><strong><code>Commodities</code> &amp; <code>MCX Pro</code> sirf 7 MCX Commodity Futures ke liye bane hain:</strong> Inme <strong>All-India NSE/BSE Equity Stocks ka list ya stock filter code hi nahi hai</strong> (jabki backend par Dhan Scrip Master me <code>10,137 equities</code> pehle se loaded hain!). Sath hi <code>HTTP 429</code> rate-limiting, <code>Lot: 1.0</code> normalization, stale MTF matrix, aur <code>+53.38%</code> hardcoded Import Parity bugs maujood hain.</li>
+<li><strong>Core Trading Engines me P0 Hardcoded Constants:</strong> <code>#options</code>, <code>#btst</code>, aur <code>#btst315</code> me hardcoded <code>SL 146 / T1 189 / T2 212 / T3 252</code> print hota hai (jisse <code>SENSEX 83400 PE</code> Entry <code>₹112</code> se upar <code>SL 146</code> dikhta hai!), aur <code>#voltick</code> market close ke baad <code>95% Confidence</code> wale 16 fake Doji signals (<code>06:15 pm</code>) banata hai.</li>
+</ol>
+</ul>
+<hr />
+<h2 id="2-deep-dive-1-btst-ai-terminal-aiterm-btst-ai-embed-1-issues-exact-samadhan">2. Deep-Dive #1: <code>🧠 BTST AI Terminal</code> (<code>#aiterm</code> → <code>/btst/ai/?embed=1</code>) — Issues &amp; Exact Samadhan</h2>
+<h3 id="a-dhan-connected-kyun-nahi-lagta-kya-kya-broken-hai">A. Dhan Connected Kyun Nahi Lagta &amp; Kya-Kya Broken Hai?</h3>
+<ul>
+<li><strong>Token Flow:</strong> <code>#aiterm</code> main dashboard se browser storage ke through Dhan token auto-share karta hai (<code>token auto-share main dashboard se</code>), aur <code>Paper &amp; Live → Live</code> me standalone <code>Dhan Client ID</code> / <code>Access Token</code> box bhi hai.</li>
+<li><strong>Backend Broker API Failures (<code>Paper &amp; Live → Live</code>):</strong></li>
+<ul>
+<li><code>POST /btst/ai/api/funds</code> → <strong><code>HTTP 400</code></strong> (<code>Funds available: —</code>)</li>
+<li><code>GET /btst/ai/api/holdings</code> → <strong><code>HTTP 500</code></strong> (<code>Holdings nahi mili</code>)</li>
+<li><code>GET /btst/ai/api/positions</code> → <code>HTTP 200</code> (<code>Open Positions (0)</code>)</li>
+<li><code>GET /btst/ai/api/orders</code> → <code>HTTP 200</code> (1 <code>REJECTED</code> order)</li>
+</ul>
+<li><strong>Contradictory UI &amp; Demo Locks:</strong></li>
+<ul>
+<li><code>Home → Recent Alerts &amp; Events</code> me ek sath <code>"Dhan broker: not connected (demo build)"</code> aur <code>"Dhan LIVE connected"</code> likha aata hai.</li>
+<li><code>Arm Live Mode</code> likhta hai <code>"यह डेमो इसे अनुमति नहीं देगा"</code> (<code>"This demo will not allow it"</code>), aur footer hamesha <code>"simulated/sample"</code> bolta hai.</li>
+<li>Outer wrapper permanently <code>"⚠️ terminal slow/blocked — '↗ full-screen kholo' dabao"</code> dikhata hai.</li>
+</ul>
+</ul>
+<h3 id="b-all-8-iframe-sub-pages-observed-bugs-samadhan">B. All 8 Iframe Sub-Pages: Observed Bugs &amp; Samadhan</h3>
+<div class="table-wrap"><table><thead><tr>
+<th>Sub-Page</th>
+<th>Observed Bugs (Live Dhan Connected Hone Par Bhi)</th>
+<th>Exact Samadhan (Kaise Thik Karein)</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>1. <code>▦ Home</code></strong></td>
+<td>Sabhi 4 indices (<code>NIFTY 25,670</code>, <code>BANKNIFTY 63,785.55</code>, <code>FINNIFTY 28,635.3</code>, <code>SENSEX 83,630.69</code>) <strong><code>+0.00% vs prev close &lt;exact same LTP&gt;</code></strong> dikhate hain; P&amp;L me <strong><code>109 SAMPLE</code></strong> trades (<code>₹11,73,113.98</code>) pre-seeded hain.</td>
+<td><code>/api/quotes</code> me Dhan quote response ka <code>ohlc.close</code> (previous day close) map karein taaki real <code>% change</code> nikle. Production build me <code>109 SAMPLE</code> seed data aur live P&amp;L metrics ko alag <code>DEMO_SEED</code> flag me rakhein aur live mode par clear karein.</td>
+</tr>
+<tr>
+<td><strong>2. <code>◮ Market &amp; Options</code></strong></td>
+<td>Watchlist ke 11 stocks <code>+0.00%</code> dikhate hain. <strong>Chart Workspace</strong> <code>● REAL candles</code> ke sath <code>simulated demo feed</code> dikhata hai aur galat stale Key Levels (<code>Prev Day High 23,796</code> vs Spot <code>25,670</code>) dikhata hai. <strong>Options Chain</strong> 100% simulated hai (<code>29 Nov 2026</code> expired date, simulated <code>PCR 0.97</code> vs real <code>0.68</code>, no <code>SENSEX</code>, hardcoded <code>0.50</code> OTM LTPs).</td>
+<td>(1) Chart levels (<code>PDH/PDL/S1/R1</code>) ko live Dhan <code>/v2/charts/historical</code> ke last completed candle se compute karein; (2) Options Chain sub-tab ko main dashboard ki tarah <strong>live Dhan <code>/v2/optionchain</code> + <code>/v2/optionchain/expirylist</code></strong> endpoints par wire karein (SENSEX <code>BSE_FNO</code> support ke sath) aur expired <code>29 Nov 2026</code> static list hatayein.</td>
+</tr>
+<tr>
+<td><strong>3. <code>⚡ Signals</code></strong></td>
+<td>Post-market <code>17:35</code> timestamps; rapid switching par <code>/api/candles</code> <code>ERR_ABORTED (status 0)</code>; <code>▤ Strategies</code> tab me hardcoded <code>*sample backtest</code> metrics.</td>
+<td><code>AbortController</code> use karke previous pending request cleanly cancel karein (without error banner); market close (<code>&gt;15:30 IST</code>) ke baad signal timestamp <code>15:30 IST</code> freeze karein; live strategy metrics real backtest store se bind karein.</td>
+</tr>
+<tr>
+<td><strong>4. <code>☾ BTST Engine</code></strong></td>
+<td>Daily candle entry price vs live Watchlist LTP me bhari mismatch — e.g., <strong><code>TATAMOTORS</code> Entry <code>₹891.98</code> vs Watchlist LTP <code>₹262.85</code></strong> (3.39× mismatch) aur <strong><code>ADANIENT</code> <code>₹2,281.53</code> vs <code>₹2,610</code></strong>.</td>
+<td><code>/btst/ai/api/daily</code> me hardcoded/stale cached equity history ya wrong security ID mapping hatakar Dhan <code>/v2/charts/historical</code> se fresh corporate-action-adjusted daily candles fetch karein aur symbol lookup ko Scrip Master (<code>NSE_EQ</code>) ke current <code>SEM_SMST_SECURITY_ID</code> se verify karein.</td>
+</tr>
+<tr>
+<td><strong>5. <code>↺ Backtest Lab</code></strong></td>
+<td><code>▶ Run Backtest</code> <code>4 ms</code> me sirf <strong>synthetic generated candles</strong> par chalta hai (pre-split <code>RELIANCE ₹2,980–₹3,145</code> vs live <code>₹1,349.1</code>).</td>
+<td>Backtest engine me data-source selector (<code>Dhan Historical Real Candles</code> vs <code>Synthetic Demo</code>) add karein aur default ko live Dhan <code>/v2/charts/historical</code> par switch karein.</td>
+</tr>
+<tr>
+<td><strong>6. <code>◉ Paper &amp; Live</code></strong></td>
+<td><code>Paper</code> me pre-split holdings (<code>RELIANCE Avg 2,801 vs 1,349</code>, <code>HDFCBANK Avg 1,638 vs 858</code>). <code>Live</code> me <code>/api/funds</code> (<code>400</code>) &amp; <code>/api/holdings</code> (<code>500</code>) fail; checklist jhoota <code>"✓ .env (never in browser)"</code> dikhata hai.</td>
+<td>Server backend par Dhan <code>GET /v2/fundlimit</code> (exact Dhan endpoint — <code>POST</code> nahi!) aur <code>GET /v2/holdings</code> (<code>headers: { 'access-token': token }</code> — Client ID required nahi ya exact Dhan v2 auth header format) fix karein; sample holdings hata kar <code>Reset Paper Account</code> button dein.</td>
+</tr>
+<tr>
+<td><strong>7. <code>✎ Journal &amp; Analytics</code></strong></td>
+<td>Pre-seeded <code>109 SAMPLE</code> trades <code>localStorage</code> me bhare rehte hain.</td>
+<td>Paper/Live real trades ko <code>SAMPLE</code> trades se filter/clear karne ka clean toggle dein.</td>
+</tr>
+<tr>
+<td><strong>8. <code>⛨ Risk &amp; System</code></strong></td>
+<td>Risk limits sirf UI-only hain (<code>"enforced on the backend in production"</code>).</td>
+<td>Order placement endpoint (<code>/btst/ai/api/orders</code>) par server-side max daily loss, max trades/day, aur kill-switch validation enforce karein.</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="3-deep-dive-2-commodities-mcx-pro-issues-exact-samadhan">3. Deep-Dive #2: <code>🪙 Commodities</code> &amp; <code>⛏️ MCX Pro</code> — Issues &amp; Exact Samadhan</h2>
+<h3 id="a-commodities-commodities-issues-fixes">A. <code>🪙 Commodities</code> (<code>#commodities</code>) Issues &amp; Fixes</h3>
+<ol>
+<li><strong>Rate-Limit <code>HTTP 429</code> (<code>Displayed Market Depth Unavailable</code>) &amp; Missing Volume/OI (<code>6/7</code> rows <code>—</code>):</strong></li>
+<ul>
+<li><strong>Kaaran:</strong> 15-second snapshot polling aur har click par alag <code>/v2/marketfeed/ltp</code> + <code>/v2/marketfeed/quote</code> calls Dhan ki per-second rate limit tod dete hain.</li>
+<li><span class="badge badge-pass">SAMADHAN</span> Sabhi 7 active MCX Security IDs ko <strong>ek single batched <code>POST /v2/marketfeed/quote</code> request</strong> (<code>{"MCX_COMM": [id1, id2, ..., id7]}</code>) me har 15–30s par fetch karein aur server bridge par <strong>3–5 second in-memory cache</strong> lagayein. Isse ek hi call me sabhi 7 contracts ka LTP, Volume, OI, aur Selected Depth aa jayega aur <code>429</code> khatam hoga.</li>
+</ul>
+<li><strong>All MCX Lot Sizes Hardcoded to <code>1.0</code>:</strong></li>
+<ul>
+<li><strong>Kaaran:</strong> Scrip master se <code>SEM_LOT_UNITS</code> read nahi ho raha ya <code>1</code> par fallback ho raha hai.</li>
+<li><span class="badge badge-pass">SAMADHAN</span> Commodity lot-multiplier map (<code>GOLD</code>: 100g/1kg variant wise, <code>SILVER</code>: 30kg, <code>CRUDEOIL</code>: 100 bbl, <code>NATURALGAS</code>: 1250 mmBtu, <code>COPPER</code>: 2500 kg, <code>ZINC</code>: 5000 kg, <code>ALUMINIUM</code>: 5000 kg — directly Dhan CSV ke <code>SEM_LOT_UNITS</code> column se) bind karein taaki <code>Risk-Amount Worksheet</code> aur notional value sahi nikle.</li>
+</ul>
+<li><strong>Stale <code>Multi-Timeframe Condition Matrix</code> on Contract Switch:</strong></li>
+<ul>
+<li><strong>Kaaran:</strong> Contract dropdown change karne par Chart &amp; Technical Context update hote hain par MTF matrix clear/re-scan nahi hota (<code>Silver</code> par <code>Gold 1,24,340</code> dikhta rehta hai).</li>
+<li><span class="badge badge-pass">SAMADHAN</span> <code>onContractChange()</code> handler me MTF matrix ko turant clear karke auto-trigger <code>runMtfScan(selectedContract)</code> call karein.</li>
+</ul>
+<li><strong><code>1m</code> RSI = <code>0.00</code> in MTF Matrix &amp; <code>1D</code> Silver VWAP Distortion (<code>2,22,656</code> vs <code>1,49,495</code>):</strong></li>
+<ul>
+<li><span class="badge badge-pass">SAMADHAN</span> MTF scan me <code>1m</code> candles ka sufficient lookback (minimum 20–50 bars) fetch karein (direct <code>1m</code> chart <code>59.15</code> sahi nikalta hai, wahi helper reuse karein); <code>1D</code> chart par cumulative multi-month VWAP dikhane ke bajaye session-anchored VWAP ya <code>20 SMA / EMA</code> dikhayein.</li>
+</ul>
+</ol>
+<h3 id="b-mcx-pro-mcxpro-all-5-sub-tabs-issues-fixes">B. <code>⛏️ MCX Pro</code> (<code>#mcxpro</code>) All 5 Sub-Tabs Issues &amp; Fixes</h3>
+<ol>
+<li><strong><code>🧪 Backtest Lab</code>:</strong> Equity-style <code>STT 0.01% (sell)</code> aur <code>Qty: 1</code> lagata hai; header <code>GOLD · 15 · 590 candles</code> me <code>m</code> missing hai. <span class="badge badge-pass">SAMADHAN</span> MCX CTT cost model (<code>0.01%</code> non-agri sell side + MCX exchange txn charges + stamp duty) aur contract lot-size multiplier use karein; label <code>${tf}</code> ko <code>15m</code> format karein.</li>
+<li><strong><code>📊 Volume Profile</code>:</strong> Value Area (<code>₹1,21,981.20</code>–<code>₹1,31,037.20</code>) <code>11/15</code> bins (<strong>~85.8% volume</strong>) cover kar raha hai aur <code>VAH</code> top bin par touch karta hai. <span class="badge badge-pass">SAMADHAN</span> Standard Market Profile algorithm lagayein: <code>POC</code> bin se start karke upar aur neeche ke adjacent bins me se zyada volume wale bin ko tab tak add karein jab tak cumulative volume <code>&gt;= 70%</code> of total volume na ho jaye.</li>
+<li><strong><code>🥇 Gold-Silver Ratio</code>:</strong> Button <code>"📈 30-candle GSR trend"</code> likha hai par <code>60 din</code> fetch karta hai. <span class="badge badge-pass">SAMADHAN</span> Button text ya lookback parameter (<code>days = 30</code> vs <code>60</code>) ko sync karein.</li>
+<li><strong><code>⚖️ Import Parity</code>:</strong> Hardcoded stale <strong><code>$2,685/oz</code> COMEX Gold</strong> aur <strong><code>₹85.60</code> USD/INR</strong> ki wajah se <strong><code>+53.38%</code> (<code>+₹43,283</code>)</strong> ka fake arbitrage alert dikhata hai. <span class="badge badge-pass">SAMADHAN</span> COMEX Gold (<code>GC=F</code> / free metals/Yahoo bridge endpoint) aur live <code>USD/INR</code> rate server proxy (<code>/btst/api/fx/usdinr</code>, <code>/btst/api/comex/gold</code>) se auto-pull karein, aur jab tak manual input stale ho tab tak <code>⚠️ Stale Reference Rate</code> badge dikhayein.</li>
+</ol>
+<hr />
+<h2 id="4-deep-dive-3-mcx-pro-me-all-india-stocks-list-filters-kyun-nahi-hain-aur-kaise-banayein-step-by-step-rasta">4. Deep-Dive #3: <code>MCX Pro</code> me All-India Stocks List &amp; Filters Kyun Nahi Hain — Aur Kaise Banayein (Step-by-Step Rasta)</h2>
+<h3 id="a-asli-kaaran">A. Asli Kaaran</h3>
+<ul>
+<li><strong>MCX = Multi Commodity Exchange</strong> (Gold, Silver, Crude, Gas, Metals). <code>⛏️ MCX Pro</code> aur <code>🪙 Commodities</code> ko sirf <code>MCX_COMM</code> segment ke 7 futures ke liye design kiya gaya tha.</li>
+<li>Poore dashboard me <strong><code>NSE_EQ</code> / <code>BSE_EQ</code> All-India Equity Stocks screener + multi-filter UI</strong> abhi bana hi nahi hai (<code>#sector</code> me sirf NIFTY 50 gainers/losers/10 sectors aate hain, aur <code>#multi</code>/<code>#penny</code>/<code>#etf</code> LLM prompts par depend karte hain).</li>
+<li><strong>Good News:</strong> Aapke backend par <code>#aiterm</code> ne pehle hi dikhaya hai ki <strong><code>Scrip master: csv · 10,137 equities</code></strong> loaded hai! Yaani All-India stocks ka master database server par pehle se maujood hai.</li>
+</ul>
+<h3 id="b-all-india-equity-screener-multi-filters-banane-ka-exact-blueprint">B. All-India Equity Screener + Multi-Filters Banane Ka Exact Blueprint</h3>
+<p><em>(Recommendation: <code>MCX Pro</code> ko commodities ke liye clean rakhein aur ek naya tab <strong><code>🇮🇳 Equity Screener (All NSE/BSE)</code></strong> banayein — ya <code>#mcxpro</code> me top toggle <code>⛏️ MCX Commodities | 📈 All-India Stocks</code> add karein.)</em></p>
+<pre><code class="lang-text">[1] Server Bridge (/btst/api/equities/master)
+    └─ Dhan api-scrip-master.csv filter:
+       EXCH_ID == &#x27;NSE&#x27; &amp;&amp; SEGMENT == &#x27;E&#x27; &amp;&amp; INSTRUMENT == &#x27;EQUITY&#x27;
+       + Tag Universe: NIFTY 50 / NIFTY 500 / F&amp;O Eligible (Dhan F&amp;O list se) / All Cash (~2,000+ active NSE EQ)
+
+[2] Batched Live Quote Endpoint (/btst/api/equities/scan?universe=NIFTY500)
+    └─ Security IDs ko 100-100 ke chunks me POST /v2/marketfeed/quote par bhejein (with 15s server cache taaki HTTP 429 na aaye)
+    └─ Return JSON: symbol, name, sector, ltp, prevClose, changePct, volume, avgVol, rvol, dayHigh, dayLow, 52wHigh, 52wLow
+
+[3] Frontend Search &amp; Multi-Filter Engine (Client-Side Instant Filtering)
+    ├─ Search Box: Symbol / Company Name instant search
+    ├─ Universe Pill: [All NSE] [NIFTY 50] [NIFTY 500] [F&amp;O Stocks]
+    ├─ Sector Dropdown: Banking, IT, Auto, Pharma, Metal, Energy, FMCG, Realty, PSU...
+    ├─ Price Filter: &lt;₹100 | ₹100–₹500 | ₹500–₹2000 | &gt;₹2000 | Custom Min–Max
+    ├─ Momentum / Tech Filters: Change % (&gt;+2% / &lt;-2%), RVOL (&gt;1.5x / &gt;2x), Near 52W High (&lt;3%), RSI(14) (&lt;30 Oversold / &gt;60 Bullish)
+    └─ Click Row -&gt; Chart Workspace / BTST Engine / Option Chain (if F&amp;O) open karein</code></pre>
+<hr />
+<h2 id="5-complete-27-tab-reference-summary-quick-lookup">5. Complete 27-Tab Reference Summary (Quick Lookup)</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>#</th>
+<th>Tab</th>
+<th>Primary Function</th>
+<th>Current Live Status</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td><code>❓ Ask F&amp;Q</code> (<code>#aiqa</code>)</td>
+<td>AI Q&amp;A, Anthropic/Gemini key tester, Screenshot Analyzer</td>
+<td>Gemini routing active (<code>HTTP 400 invalid key</code>); <code>🔍 Ask AI</code> <code>#oyBtn</code> se occluded</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>🩺 Data Health</code> (<code>#health</code>)</td>
+<td>Live feed diagnostics (<code>56/100</code>)</td>
+<td>Flags missing Change OI, <code>400</code> intraday &gt;90d, <code>429</code> quotes</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>📊 Dashboard</code> (<code>#dash</code>)</td>
+<td>Broker setup, Global+India, AI Brain, Gap Predictor, 4 Indices</td>
+<td>NIFTY/BNF/SENSEX live; FINNIFTY <code>₹0</code>, <code>+0.00%</code>, <code>25%</code> vs <code>75/100</code> mismatch</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>🪙 Commodities</code> (<code>#commodities</code>)</td>
+<td>7 MCX Futures, MTF scan, Depth, Risk worksheet</td>
+<td>Live LTPs/candles; Depth <code>429</code>, Vol/OI <code>—</code>, <code>Lot: 1.0</code>, stale MTF, <code>1m RSI 0.00</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>⛏️ MCX Pro</code> (<code>#mcxpro</code>)</td>
+<td>Backtest, Paper, Volume Profile, GSR, Import Parity</td>
+<td>Backtest/GSR work; stale <code>$2,685</code> Import Parity (<code>+53.38%</code>), no equity list/filters</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>🧠 BTST AI Terminal</code> (<code>#aiterm</code>)</td>
+<td>Embedded 8-page AI/Algo suite (<code>/btst/ai/?embed=1</code>)</td>
+<td>Partial live sync; <code>/funds 400</code>, <code>/holdings 500</code>, simulated Options, pre-split prices</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>🕒 3:15 BTST</code> (<code>#btst315</code>)</td>
+<td>3:15 PM plan, Strike selection, Checklist</td>
+<td>Hardcoded <code>SL 146 / T 189,212,252</code> even on <code>AVOID</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>⚡ Multi-TF Signal</code> (<code>#signal</code>)</td>
+<td>Multi-TF signals for 4 indices</td>
+<td>NIFTY/BNF/SENSEX live; FINNIFTY empty</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>🏦 Smart Money</code> (<code>#smart</code>)</td>
+<td>NSE FII/DII (<code>/btst/api/nse/fii-dii -&gt; 200</code>)</td>
+<td>Live EOD works; missing L/S Ratio coerced to <code>0.00</code> triggering false <code>PE↑</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>🎯 Options Hub</code> (<code>#options</code>)</td>
+<td>Option Chain, PCR, Max Pain</td>
+<td>NIFTY/BNF live; SENSEX/FINNIFTY fallback <code>0.83</code>; <strong><code>SL 146</code> &gt; <code>LTP ₹112</code> bug</strong></td>
+</tr>
+<tr>
+<td>11–13</td>
+<td><code>🚀 Multi-Bagger</code>, <code>💎 Penny</code>, <code>📈 ETF</code></td>
+<td>AI screeners (<code>#multi</code>, <code>#penny</code>, <code>#etf</code>)</td>
+<td>Properly gated by AI key; failed only on invalid Gemini key (<code>400</code>)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>🔄 Sector</code> (<code>#sector</code>)</td>
+<td>Live NSE Sectors, Movers, Google News</td>
+<td><strong>100% live without Dhan</strong> (<code>200 OK</code>)</td>
+</tr>
+<tr>
+<td>15–16</td>
+<td><code>🧪 Backtest</code>, <code>📋 Trade Log</code></td>
+<td>Strategy metrics &amp; manual trade log</td>
+<td>Clean empty states (<code>0%</code>)</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>🧮 Calculator</code> (<code>#calc</code>)</td>
+<td>P&amp;L &amp; Position Size Calculators</td>
+<td>P&amp;L <span class="badge badge-pass">PASS</span>; Position Size <span class="badge badge-fail">FAIL</span> (<code>Lot Size</code> unbound + wrong Risk % formula)</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>🌙 BTST Engine</code> (<code>#btst</code>)</td>
+<td>Overnight BTST bias, scenarios, pivots</td>
+<td><code>5/9</code> vs <code>4/9</code> score mismatch; hardcoded <code>SL 146 / 174</code>; missing SuperTrend/VIX</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>🤖 Auto Advisor</code> (<code>#advisor</code>)</td>
+<td>Auto-Advisor v2 (<code>8 ideas</code>)</td>
+<td>Top card (<code>37%</code>, <code>SL -0.75%</code>) contradicts Row 1 (<code>5-star</code>, <code>SL -25%</code>)</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>⏰ Pattern Lab</code> (<code>#plab</code>)</td>
+<td>Intraday timing &amp; anatomy (<code>📥 Aaj pull</code> works)</td>
+<td><code>Dhan backfill 90d</code> fails (<code>400 DH-905</code>); Expiry <code>"Mon"</code> hardcoded</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>🕯️ Candlestick &amp; Vol</code> (<code>#voltick</code>)</td>
+<td>Pattern &amp; volume watch</td>
+<td>Synthetic <code>0.6%*Spot</code> options; 16 false post-close <code>95%</code> Dojis (<code>06:15 pm</code>)</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>📐 Fibonacci</code> (<code>#fibo</code>)</td>
+<td>5-Factor Confluence &amp; Smart Alerts</td>
+<td><code>30m</code> row missing; <code>pcr/oi: Not Checked</code>; inherits false <code>#voltick</code> Doji alerts</td>
+</tr>
+<tr>
+<td>23–27</td>
+<td><code>🌀 Seasonality</code>, <code>📒 Journal</code>, <code>⚙ Risk</code>, <code>📖 Playbook</code>, <code>💰 Referral</code></td>
+<td>Gann Sq-of-9, Journal, Limits, Manual, Referral</td>
+<td>Gann math <span class="badge badge-pass">PASS</span>; <code>#ref</code> <code>200 OK</code>; minor right-side widget overlap</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="6-master-consolidated-bug-samadhan-matrix-all-remaining-dashboard-fixes">6. Master Consolidated Bug &amp; Samadhan Matrix (All Remaining Dashboard Fixes)</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Priority</th>
+<th>Tab / Area</th>
+<th>Issue / Bug</th>
+<th>Exact Fix (Samadhan)</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="badge badge-fail">P0 CRITICAL</span></td>
+<td><code>#options</code>, <code>#btst</code>, <code>#btst315</code></td>
+<td>Hardcoded <code>SL 146 / T1 189 / T2 212 / T3 252</code> (<code>SENSEX 83400 PE</code> par <code>Entry ₹112</code> se bada <code>SL 146</code>!), aur <code>AVOID</code> setup par bhi Entry/SL print hona.</td>
+<td>Hardcoded constants delete karein. Live option <code>LTP</code> se SL (<code>optLtp * 0.85</code>) aur Targets (<code>1.2x / 1.4x / 1.7x</code>) compute karein; <code>AVOID</code> hone par trade numbers blank/hidden rakhein.</td>
+</tr>
+<tr>
+<td><span class="badge badge-fail">P0 CRITICAL</span></td>
+<td><code>#voltick</code>, <code>#fibo</code>, <code>#oyBtn</code></td>
+<td>Post-close (<code>&gt;15:30 IST</code>) par flat ticks se 16 false <code>95%</code> Dojis (<code>06:15 pm</code>), synthetic <code>Spot * 0.006</code> option prices, Neutral Doji par <code>PE</code> recommendation, aur <strong>Yummy AI (<code>#oyBtn</code>)</strong> ka inhi broken alerts ko recommend karna.</td>
+<td>Market hours guard (<code>09:15–15:30 IST</code>) + non-zero candle range guard lagayein; candle close timestamps ko <code>15:30 IST</code> par cap karein; live option strike LTP fetch karein; Neutral Doji par trade direction <code>WAIT</code> rakhein.</td>
+</tr>
+<tr>
+<td><span class="badge badge-fail">P0 CRITICAL</span></td>
+<td><code>#advisor</code></td>
+<td>Top card (<code>Conf 37%, SL ₹1135.05</code>) vs <code>FRESH IDEAS</code> Row 1 (<code>Conf ★★★★★, SL ₹857.75</code>) me ek hi strike par opposite values.</td>
+<td>Ek hi <code>buildAdvisorIdea()</code> model se dono UI blocks render karein.</td>
+</tr>
+<tr>
+<td><span class="badge badge-fail">P0 CRITICAL</span></td>
+<td><code>#calc</code></td>
+<td>Position Size <code>Lot Size</code> ka <code>id=""</code> &amp; <code>oninput=null</code>; <code>dololot()</code> me <code>Risk %</code> ko SL risk ke bajaye full premium par lagana (<code>Max Lots: 0</code>).</td>
+<td>Unique <code>id</code> + <code>oninput="dololot()"</code> lagayein aur <code>maxLots = Math.floor((capital * riskPct / 100) / (Math.abs(premium - stopLoss) * lotSize))</code> karein.</td>
+</tr>
+<tr>
+<td><span class="badge badge-warn">P1 HIGH</span></td>
+<td><code>#plab</code> &amp; <code>#dash</code></td>
+<td><code>Dhan backfill 90d</code> malformed <code>GET /btst/v2/charts/intraday?...&amp;exchangeSegment=I...</code> (<code>HTTP 400 DH-905</code>); <code>&gt;90d</code> <code>HTTP 400</code>; <code>FINNIFTY ₹0</code> (<code>#dash</code>) jabki <code>#aiterm</code> me <code>28,635.3</code> live hai; index cards <code>+0.00%</code>.</td>
+<td><code>POST /btst/v2/charts/intraday</code> + <code>exchangeSegment: "IDX_I"</code> + 30-day chunk loop use karein; <code>#aiterm</code> wala FINNIFTY Security ID main app me copy karein; <code>ohlc.close</code> se <code>% change</code> calculate karein.</td>
+</tr>
+<tr>
+<td><span class="badge badge-warn">P1 HIGH</span></td>
+<td><code>#dash</code>, <code>#smart</code>, <code>#btst</code>, <code>#fibo</code></td>
+<td><code>MOCK DATA HEALTH: 25%</code> vs <code>75/100</code> contradiction; <code>AI Brain</code> Smart Money <code>N/A</code> vs <code>India</code> card <code>FII ₹604 Cr</code>; <code>Broker Connections</code> banner <code>"koi broker connected nahi"</code>; <code>Global</code> raw ETF prices (<code>DIA/QQQ/SPY</code>) as index names; <code>Smart Money</code> L/S <code>0.00</code> coercion; <code>BTST Score 5/9 vs 4/9</code>; <code>SENSEX/FINNIFTY</code> fallback <code>PCR 0.83</code>; <code>#fibo</code> missing <code>30m</code> row + <code>pcr/oi: Not Checked</code>.</td>
+<td>Single unified <code>dataHealthScore</code> store use karein; <code>India</code> card FII/DII state ko <code>AI Brain</code> se share karein; Global cards par <code>(ETF)</code> badge dikhayein; missing L/S &amp; PCR ko <code>N/A</code> rakhein; <code>#btst</code> header/card ko ek counter se bind karein; <code>#fibo</code> me <code>30m</code> row &amp; loaded PCR/OI wire karein.</td>
+</tr>
+<tr>
+<td><span class="badge badge-warn">P1 HIGH</span></td>
+<td>Security</td>
+<td>Keys plaintext <code>localStorage</code> me; browser-direct AI calls; Marketstack <code>🔒</code> HTML export me key bake hona; client-only risk limits.</td>
+<td>Keys ko encrypted server session / <code>/btst/api/*</code> proxy ke peeche rakhein; HTML exports se keys strip karein; risk limits server-side order router par enforce karein.</td>
+</tr>
+<tr>
+<td><span class="badge badge-info">P2 MEDIUM</span></td>
+<td>UI / Network</td>
+<td><code>#oyBtn</code> blocks <code>🔍 Ask AI</code>; <code>#vModeBtn</code> overlaps <code>#rfBtn</code>; sticky navbar covers tabs; <code>#aiterm</code> <code>"BTST AIAI TERMINAL"</code> typo &amp; false <code>"slow/blocked"</code> banner; hero <code>"25 Tabs"</code> vs 27; empty Marketstack key par <code>401</code>; initial CORS XHR.</td>
+<td>Floating widgets ko left-bottom + <code>padding-bottom: 84px</code> dein; <code>#vModeBtn</code> ko navbar flex me rakhein; iframe <code>onload</code> par banner hide karein; empty Marketstack key par pre-flight check lagayein; external XHR ko server proxy se route karein.</td>
+</tr>
+</tbody></table></div>
+<hr />
+<h2 id="7-gemini-key-fix-free-real-time-data-alternatives">7. Gemini Key Fix &amp; Free Real-Time Data Alternatives</h2>
+<ol>
+<li><strong>Gemini <code>HTTP 400 (API key not valid)</code> Fix:</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a> se <code>AIza...</code> wali valid key bina kisi leading/trailing space aur bina IP/HTTP-referrer block (ya <code>https://viralytics.co.in/*</code> whitelist karke) <code>#aiqa</code> ke <code>🆓 Gemini API key</code> box me daalein. Dashboard ko <code>saveGeminiKey(val.trim())</code> use karna chahiye.</li>
+<li><strong>Free AI Keys (Anthropic ke Badle):</strong></li>
+<ul>
+<li><strong>Built-in (No Code Change):</strong> <strong>Google Gemini API Key</strong> (<code>#aiqa</code>) — Free tier me eligible Flash / Flash-Lite models par <strong>Google Search Grounding</strong> bhi free quota (RPM/RPD) ke andar milti hai (<code>429</code> par stop hota hai, bill nahi aata).</li>
+<li><strong>Code Edit Option:</strong> <strong>Groq</strong> / <strong>OpenRouter (<code>:free</code> models)</strong> for LLM reasoning.</li>
+</ul>
+<li><strong>Free Real-Time Market Data (NSE/MCX/Global):</strong></li>
+<ul>
+<li><strong>Already Free &amp; Active (No Key):</strong> <code>/btst/api/nse/indices</code>, <code>/btst/api/nse/fii-dii</code>, <code>/btst/api/nse/movers</code>, <code>/btst/api/nse/chart-history</code>, <code>/btst/api/news</code>.</li>
+<li><strong>DhanHQ:</strong> Trading API ₹0, basic WebSocket active accounts ke liye; Pro historical/Data APIs paid (~₹499–₹999+/month).</li>
+<li><strong>100% Free Broker Data Adapters (Bridge me add karne ke liye):</strong> <strong>Shoonya (Finvasia)</strong> (<code>₹0</code> brokerage + <code>₹0</code> API/live WebSocket), <strong>Angel One SmartAPI</strong> (free live/historical data, static IP required for orders), <strong>Fyers Standard</strong> (free WebSocket/historical), <strong>Upstox</strong> (free base real-time WebSocket).</li>
+<li><strong>Global EOD:</strong> <strong>Marketstack Free Tier</strong> (~1,000 req/month EOD).</li>
+</ul>
+</ol>
+  </main>
+</body>
+</html>
